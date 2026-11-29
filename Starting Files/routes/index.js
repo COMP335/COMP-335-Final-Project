@@ -22,6 +22,10 @@ router.get('/madlibs', function(req, res, next) {
   res.sendFile(path.join(__dirname, '..', 'public', 'madlibs.html'));
 });
 
+router.get('/scrambled', function(req, res, next) {
+  res.sendFile(path.join(__dirname, '..', 'public', 'scrambled.html'));
+});
+
 
 router.post('/madlibs', function(req, res) {
   console.log(req.body);

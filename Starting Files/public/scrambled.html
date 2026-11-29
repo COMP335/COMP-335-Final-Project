@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Scrambled</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="stylesheets/style.css">
+        <link rel="stylesheet" href="stylesheets/navigation.css">
+        <link rel="stylesheet" href="stylesheets/algorithms.css">
+    </head>
+    <body>
+        <!-- Background -->
+        <canvas id="canvas"></canvas>
+
+        <!-- Top bar -->
+        <header class="topBar">
+            <a href="#home" class="home">Scrambled</a>
+            <nav>
+                <ul class="nav">
+                    <li><a href="#oll" class="active">OLL</a></li>
+                    <li><a href="#pll">PLL</a></li>
+                    <li><a href="#trainer">Trainer</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Algorithm Table (OLL and PLL combined for now) -->
+        <main class="container">
+            <div class="page-header">
+                <div>
+                    <h1>Algorithms</h1>
+                    <p class="subtitle"></p>
+                </div>
+                
+                <!-- Filter between unlearned, learning, and memorized -->
+                <div class="filter">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="unlearned">Unlearned</button>
+                    <button class="filter-btn" data-filter="learning">Learning</button>
+                    <button class="filter-btn" data-filter="memorized">Memorized</button>
+                </div>
+            </div>
+
+            <!-- Columns -->
+            <div class="alg-grid-header">
+                <span>Case</span>
+                <span>Name</span>
+                <span>Algorithm</span>
+            </div>
+
+            <!-- Algorithm Rows (will use postgres to populate later) -->
+            <div class="alg-list" id="algList">
+                
+                <div class="alg-row" data-status="unlearned">
+                    <div class="case-img">
+                        <img src="images/sune.png">
+                    </div>
+                    <span class="case-name">Sune</span>
+                    <div class="case-alg">R U R' U R U2 R'</div>
+                    <div class="case-status">
+                        <button class="status unlearned">
+                            <span class="status-text">Unlearned</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="alg-row" data-status="unlearned">
+                    <div class="case-img">
+                        <img src="images/antisune.png">
+                    </div>
+                    <span class="case-name">Antisune</span>
+                    <div class="case-alg">R U2 R' U' R U' R'</div>
+                    <div class="case-status">
+                        <button class="status unlearned">
+                            <span class="status-text">Unlearned</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- background scripts -->
+        <script src="/javascripts/perlin.js"></script>
+        <script src="/javascripts/background.js"></script>
+        <!-- algorithm scripts -->
+        <script src="/javascripts/tracker.js"></script>
+    </body>
+</html>

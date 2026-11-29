@@ -1,0 +1,183 @@
+body {
+    margin: 0;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Noto Sans', sans-serif;
+}
+
+/* main container */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 6.5rem 2rem 4rem;
+}
+
+/* header for title and filter buttons */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+.page-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.subtitle {
+    margin: 0.35rem 0 0;
+    color: #808080;
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+/* group for filtering algorithms */
+.filter {
+    display: flex;
+    gap: 0.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: none;
+    /* border: 1px solid rgba(255, 255, 255, 0.28); */
+}
+.filter-btn {
+    background: transparent;
+    color: #808080;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.4rem 0.85rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+.filter-btn:hover {
+    color: #ffffff;
+}
+.filter-btn.active {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+/* grid for header and rows */
+.alg-grid-header,
+.alg-row {
+    display: grid;
+    grid-template-columns: 120px 180px 1fr 140px;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 1.5rem;
+}
+.alg-grid-header {
+    color: #666666;
+    font-size: 1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+}
+
+/* class to quickly align text to the right*/
+.align-right {
+    text-align: right;
+}
+
+/* the actual table with algorithms */
+.alg-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* holds each algorithm */
+.alg-row {
+    height: 150px;
+    background: rgba(15, 15, 15, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+.alg-row:hover {
+    background: rgba(25, 25, 25, 0.8);
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* col 1 (2D image) */
+.case-img {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.case-img img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+/* col 2 (name) */
+.case-name {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: #f0f0f0;
+}
+
+/* col 3 (algorithm) */
+.case-alg {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: #d4d4d4;
+    letter-spacing: 0.02em;
+}
+
+/* col 4 (status button) */
+.case-status {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.85rem;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    user-select: none;
+} 
+
+/* status states */
+.status.unlearned {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #888888;
+}
+.status.unlearned:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #cccccc;
+}
+
+.status.learning {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #fbbf24;
+}
+
+.status.memorized {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #34d399;
+}

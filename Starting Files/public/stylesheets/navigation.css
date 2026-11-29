@@ -1,0 +1,47 @@
+/* The top naviagion bar that holds navigation buttons*/
+.topBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 10;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);  
+}
+.topBar a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.topBar a:hover {
+  color: #ffffff;
+}
+
+/* The Logo Button/Home Button for the webpage (sits on the top bar)*/
+.home {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+/* Navigation button (sits on the top bar)*/
+.nav {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav a {
+  color: #808080;
+  font-size: 0.95rem;
+  font-weight: lighter;
+}
+.nav a:hover {
+  color: #ffffff;
+  font-weight: bolder;
+}
