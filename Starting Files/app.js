@@ -41,7 +41,7 @@ passport.use(new LocalStrategy({
       return done(null,false, {message: 'sql error'});
     }
     if (result.rows.length > 0) {
-      let matched = bcrypt.compareSync(password, result.rows[0].password);
+      let matched = bcrypt.compareSync(password, result.rows[0].password_hash);
        if (matched) {
         console.log("Successful login, ", result.rows[0]);
         return done(null, result.rows[0]);
@@ -91,5 +91,108 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+
+// Retrieve algorithms from PSQL
+app.get('/api/algorithms', async (req, res) => {
+    try {
+        const result = await client.query(`
+            SELECT
+                a.algorithm_id,
+                a.name,
+                a.notation,
+                a.difficulty,
+                c.category_name
+            FROM algorithms a
+            LEFT JOIN categories c
+                ON a.category_id = c.category_id
+            ORDER BY a.category_id NULLS LAST, a.name;
+        `);
+
+        res.json(result.rows);
+
+    } catch (error) {
+        console.error('Error retrieving algorithms:', error);
+        res.status(500).json({
+            error: 'Failed to retrieve algorithms'
+        });
+    }
+});
+
+
+// Retrieve the logged-in user's algorithm progress
+app.get('/api/progress', async (req, res) => {
+
+    if (!req.user) {
+        return res.status(401).json({
+            error: 'You must be logged in'
+        });
+    }
+
+    try {
+        const result = await client.query(
+            `SELECT algorithm_id, status
+             FROM user_algorithm_progress
+             WHERE user_id = $1`,
+            [req.user.user_id]
+        );
+
+        res.json(result.rows);
+
+    } catch (error) {
+        console.error('Error retrieving progress:', error);
+
+        res.status(500).json({
+            error: 'Failed to retrieve progress'
+        });
+    }
+});
+
+
+// Save or update the logged-in user's algorithm progress
+app.post('/api/progress', async (req, res) => {
+
+    if (!req.user) {
+        return res.status(401).json({
+            error: 'You must be logged in'
+        });
+    }
+
+    const { algorithm_id, status } = req.body;
+
+    const validStatuses = [
+        'unlearned',
+        'learning',
+        'memorized'
+    ];
+
+    if (!algorithm_id || !validStatuses.includes(status)) {
+        return res.status(400).json({
+            error: 'Invalid algorithm ID or status'
+        });
+    }
+
+    try {
+        await client.query(
+            `INSERT INTO user_algorithm_progress
+                (user_id, algorithm_id, status)
+             VALUES ($1, $2, $3)
+             ON CONFLICT (user_id, algorithm_id)
+             DO UPDATE SET
+                status = EXCLUDED.status,
+                status_updated_at = CURRENT_TIMESTAMP`,
+            [req.user.user_id, algorithm_id, status]
+        );
+
+        res.json({ success: true });
+
+    } catch (error) {
+        console.error('Error saving progress:', error);
+
+        res.status(500).json({
+            error: 'Failed to save progress'
+        });
+    }
+});
+
 
 module.exports = app;

@@ -20,3 +20,24 @@
 - javascript for filtering algorithms based on status and updating status
 
 
+# more files uploaded on 11/30/2026 @ 4:45 PM
+
+### database-test.html
+- created a temp test page for the db, database-test.html
+- also created teh PSQL db locally, will upload to cloud at a later time 
+
+### algorithmtest.html
+- tests the algorithm pictures from the apis
+
+### database-test.js
+- javascript for the database-test page
+
+### modified app and users.js
+- modified app and users.js to support the new features
+
+### Next Step
+- add more algorithms to the db locally then push it to cloud so all users can see it
+- clean up the page and merge temp test page to the main scrambled.html page
+
+
+

@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrambled</title>
+
+    <link rel="stylesheet" href="stylesheets/style.css">
+    <link rel="stylesheet" href="stylesheets/navigation.css">
+    <link rel="stylesheet" href="stylesheets/algorithms.css">
+
+    <style>
+        .topBar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .account-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .account-nav a {
+            color: inherit;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .account-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .alg-row {
+            min-height: 230px;
+            padding: 25px 20px;
+            align-items: center;
+        }
+
+        .case-img img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+        }
+
+        .case-status {
+            transform: translateX(-40px);
+        }
+
+        twisty-player {
+            width: 220px;
+            height: 200px;
+        }
+
+        @media (max-width: 700px) {
+            .alg-row {
+                grid-template-columns: 80px 1fr;
+            }
+
+            .case-alg,
+            .case-status {
+                grid-column: 2;
+            }
+        }
+    </style>
+
+    <script
+        src="https://cdn.cubing.net/v0/js/cubing/twisty"
+        type="module">
+    </script>
+</head>
+
+<body>
+
+    <header class="topBar">
+        <a href="#" class="home">Scrambled</a>
+
+        <div class="account-nav" id="accountNav">
+            <a href="/users/login">Log In</a>
+            <a href="/users/signup">Sign Up</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="page-header">
+            <div>
+                <h1>Algorithms</h1>
+                <p class="subtitle">Loaded from PostgreSQL</p>
+            </div>
+
+            <div class="filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="unlearned">Unlearned</button>
+                <button class="filter-btn" data-filter="learning">Learning</button>
+                <button class="filter-btn" data-filter="memorized">Memorized</button>
+            </div>
+        </div>
+
+        <div class="alg-grid-header">
+            <span>Case</span>
+            <span>Name</span>
+            <span>Algorithm</span>
+        </div>
+
+        <div class="alg-list" id="algList">
+            <p class="loading-message">Loading algorithms...</p>
+        </div>
+
+    </main>
+
+    <script src="/javascripts/database-test.js"></script>
+
+</body>
+</html>

@@ -90,7 +90,10 @@ function createUser(req, res, next){
   var salt = bcrypt.genSaltSync(10);
   var password = bcrypt.hashSync(req.body.password, salt);
 
-  client.query('INSERT INTO users (username, password, fullname, prefer) VALUES($1, $2, $3, $4)', [req.body.username, password,req.body.fullname,req.body.prefer], function(err, result) {
+  client.query(
+  'INSERT INTO users (username, password_hash, fullname, prefer) VALUES($1, $2, $3, $4)',
+  [req.body.username, password, req.body.fullname, req.body.prefer],
+  function(err, result) {
     if (err) {
       console.log("unable to query INSERT");
       return next(err); // throw error.
