@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 row.dataset.algorithmId = algorithm.algorithm_id;
 
                 const visualCubeURL =
-                    `https://visualcube.api.cubing.net/visualcube.php?fmt=svg&size=250&pzl=3&view=plan&sch=wrgyob&case=${encodeURIComponent(algorithm.notation)}`;
+                    `https://visualcube.api.cubing.net/visualcube.php?fmt=svg&bg=t&cc=black&size=250&pzl=3&view=plan&sch=yddddd&case=${encodeURIComponent(algorithm.notation)}`
 
                 row.innerHTML = `
                     <div class="case-img">
@@ -117,10 +117,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                         </div>
 
                         <twisty-player
-                            puzzle="3x3x3"
                             alg="${algorithm.notation}"
+                            experimental-setup-alg="x2"
                             experimental-setup-anchor="end"
-                            color-scheme="light"
+                            experimental-stickering-mask-orbits="EDGES:IIIIOOOOIIII,CORNERS:IIIIOOOO,CENTERS:IIIII-"
+                            experimental-stickering-mask-orbits="EDGES:DDDDOOOODDDD,CORNERS:DDDDOOOO,CENTERS:DDDDD-"
+                            hint-facelets="none"
                             background="none">
                         </twisty-player>
                     </div>

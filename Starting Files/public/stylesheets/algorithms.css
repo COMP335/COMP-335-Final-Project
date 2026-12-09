@@ -181,3 +181,8 @@ body {
     border-color: rgba(16, 185, 129, 0.35);
     color: #34d399;
 }
+
+twisty-player {
+    width: 200px;
+    height: 150px;
+}
