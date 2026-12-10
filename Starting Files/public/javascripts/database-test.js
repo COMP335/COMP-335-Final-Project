@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Retrieve saved progress if the visitor is logged in
     async function loadProgress() {
 
-        const response = await fetch('/api/progress', {
+       const response = await fetch('/algorithms/progress', {
             credentials: 'same-origin'
         });
 
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         try {
 
-            const response = await fetch('/api/practice-sessions', {
+           const response = await fetch('/algorithms/practice-sessions', {
                 credentials: 'same-origin'
             });
 
@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         try {
 
-            const algorithmResponse = await fetch('/api/algorithms');
+            const algorithmResponse = await fetch('/algorithms');
 
             if (!algorithmResponse.ok) {
                 throw new Error('Failed to retrieve algorithms.');
@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             try {
 
-                const response = await fetch('/api/practice-sessions', {
+                const response = await fetch('/algorithms/practice-sessions', {
                     method: 'POST',
                     credentials: 'same-origin',
                     headers: {
@@ -542,7 +542,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         try {
 
-            const response = await fetch('/api/progress', {
+            const response = await fetch('/algorithms/progress', {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {

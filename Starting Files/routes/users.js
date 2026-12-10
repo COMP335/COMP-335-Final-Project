@@ -2,21 +2,7 @@
 var express = require('express');
 var router = express.Router();
 
-/*
-router.get('/', function(req, res, next) {
-  res.send('respond with a resource');
-});
-*/
-
-// Database connection
 var path = require('path');
-const Client = require('pg').Client;
-
-const client = new Client({
-  connectionString: process.env.DATABASE_URL
-});
-
-client.connect();
 
 var passport = require('passport');
 var bcrypt = require('bcryptjs');
@@ -82,6 +68,8 @@ router.get('/signup', function(req, res) {
 
 // Create user
 function createUser(req, res, next) {
+  const client = req.app.locals.db;
+
   var salt = bcrypt.genSaltSync(10);
   var password = bcrypt.hashSync(req.body.password, salt);
 
@@ -102,6 +90,8 @@ function createUser(req, res, next) {
 
 // Signup
 router.post('/signup', function(req, res, next) {
+  const client = req.app.locals.db;
+
   client.query(
     'SELECT * FROM users WHERE username=$1',
     [req.body.username],
