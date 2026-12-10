@@ -1,29 +1,171 @@
+
+/* Account Pages */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Noto Sans', sans-serif;
+}
+
+/* Back to Home Navigation */
+
+.menu {
+    position: absolute;
+    top: 25px;
+    right: 40px;
+    text-align: right;
+}
+
+.menu ul {
+    margin: 0;
+    padding: 0;
+}
+
+.menu a {
+    color: #808080;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.menu a:hover {
+    color: #ffffff;
+}
+
+/* Account Form Layout */
+
 main {
-  height: 100%;
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-align: center;
-  align-items: center;
-  padding-top: 40px;
-  padding-bottom: 40px;
-  background-color: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px 40px;
+    box-sizing: border-box;
+    background: transparent;
 }
+
 .form-signin {
-  width: 100%;
-  max-width: 330px;
-  padding: 15px;
-  margin: auto;
+    width: 100%;
+    max-width: 380px;
+    padding: 35px;
+    margin: auto;
+    background: rgba(15, 15, 15, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
-.form-signin .checkbox {
-  font-weight: 400;
+
+/* Form Heading */
+
+.form-signin h1 {
+    margin-bottom: 25px;
+    color: #f0f0f0;
+    font-size: 1.7rem;
+    font-weight: 700;
 }
+
+/* Input Fields */
+
 .form-signin .form-control {
-  position: relative;
-  box-sizing: border-box;
-  height: auto;
-  padding: 10px;
-  font-size: 16px;
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    padding: 12px;
+    margin-bottom: 12px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0;
+    color: #ffffff;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 0.9rem;
+    box-shadow: none;
 }
+
+.form-signin .form-control::placeholder {
+    color: #808080;
+}
+
 .form-signin .form-control:focus {
-  z-index: 2;
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    outline: none;
+    box-shadow: none;
+}
+
+/* Show Password */
+
+.form-signin .checkbox {
+    margin: 8px 0 20px;
+    color: #808080;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.form-signin .checkbox input {
+    margin-right: 6px;
+    accent-color: #ffffff;
+}
+
+/* Submit Button */
+
+.form-signin button[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0;
+    color: #ffffff;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s ease;
+}
+
+.form-signin button[type="submit"]:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Links Below Form */
+
+.form-signin .account-link {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #808080;
+    font-size: 0.85rem;
+}
+
+.form-signin a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.form-signin a:hover {
+    text-decoration: underline;
+}
+
+/* Messages */
+
+#message {
+    margin-bottom: 12px;
+    color: #ff7777;
+    font-size: 0.85rem;
+}
+
+/* Animated Background Canvas */
+
+#canvas {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
 }
