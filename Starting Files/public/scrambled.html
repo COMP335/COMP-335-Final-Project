@@ -146,5 +146,35 @@
     <!-- Database Algorithm and Progress Scripts -->
     <script src="/javascripts/database-test.js"></script>
 
+    <!-- Account Navigation Script -->
+    <script>
+        async function updateAccountNav() {
+            const accountNav = document.getElementById('accountNav');
+
+            try {
+                const response = await fetch('/users/current-user');
+                const user = await response.json();
+
+                if (user.loggedIn) {
+                    accountNav.replaceChildren();
+
+                    const welcome = document.createElement('span');
+                    welcome.textContent = `Welcome, ${user.username}!`;
+
+                    const logout = document.createElement('a');
+                    logout.href = '/users/logout';
+                    logout.textContent = 'Log Out';
+
+                    accountNav.appendChild(welcome);
+                    accountNav.appendChild(logout);
+                }
+            } catch (error) {
+                console.error('Unable to load account information:', error);
+            }
+        }
+
+        updateAccountNav();
+    </script>
+
 </body>
 </html>

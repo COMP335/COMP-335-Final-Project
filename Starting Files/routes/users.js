@@ -124,4 +124,18 @@ router.post('/signup', function(req, res, next) {
   );
 });
 
+// Get current logged-in user
+router.get('/current-user', function(req, res) {
+  if (req.user) {
+    res.json({
+      loggedIn: true,
+      username: req.user.username
+    });
+  } else {
+    res.json({
+      loggedIn: false
+    });
+  }
+});
+
 module.exports = router;
