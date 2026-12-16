@@ -14,6 +14,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     let isLoggedIn = false;
 
+    // store values for switching between OLL and PPL categories
+    let allAlgorithms = [];
+    let progressMap = {};
+    let activeCategory = 'OLL';
+
     // Store independent timer states for each algorithm
     const timerStates = new Map();
 
@@ -166,154 +171,122 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    
+    // Render the algorithms matching activeCategory
+    function renderAlgorithms() {
+        algList.innerHTML = '';
 
-    // Retrieve algorithms and optional user progress
-    async function loadAlgorithms() {
+        const filteredAlgorithms = allAlgorithms.filter(
+            algorithm => (algorithm.category_name || '').toUpperCase() === activeCategory
+        );
 
-        try {
+        filteredAlgorithms.forEach(algorithm => {
+            const row = document.createElement('div');
+            row.className = 'alg-row';
 
-            const algorithmResponse = await fetch('/algorithms');
+            const savedStatus = progressMap[algorithm.algorithm_id] || 'unlearned';
 
-            if (!algorithmResponse.ok) {
-                throw new Error('Failed to retrieve algorithms.');
-            }
+            row.dataset.status = savedStatus;
+            row.dataset.algorithmId = algorithm.algorithm_id;
 
-            const algorithms = await algorithmResponse.json();
+            const visualCubeURL =
+                `https://visualcube.api.cubing.net/visualcube.php?fmt=svg&bg=t&cc=black&size=250&pzl=3&view=plan&sch=yddddd&case=${encodeURIComponent(algorithm.notation)}`;
 
-            const progressMap = await loadProgress();
-
-            const attemptsMap = await loadAttempts();
-
-            Object.entries(attemptsMap).forEach(([id, attempts]) => {
-                savedAttempts.set(id, attempts);
-            });
-
-            algList.innerHTML = '';
-
-            algorithms.forEach(algorithm => {
-
-                const row = document.createElement('div');
-
-                row.className = 'alg-row';
-
-                const savedStatus =
-                    progressMap[algorithm.algorithm_id] || 'unlearned';
-
-                row.dataset.status = savedStatus;
-                row.dataset.algorithmId = algorithm.algorithm_id;
-
-                const visualCubeURL =
-                    `https://visualcube.api.cubing.net/visualcube.php?fmt=svg&bg=t&cc=black&size=250&pzl=3&view=plan&sch=yddddd&case=${encodeURIComponent(algorithm.notation)}`;
-
-                // Initialize timer for this algorithm
+            // Initialize timer for this algorithm if not already tracked
+            if (!timerStates.has(String(algorithm.algorithm_id))) {
                 timerStates.set(String(algorithm.algorithm_id), {
                     elapsedMs: 0,
                     startedAt: null,
                     running: false,
                     stopped: false
                 });
-
-                row.innerHTML = `
-                    <div class="case-img">
-                        <img
-                            src="${visualCubeURL}"
-                            alt="${algorithm.name} case"
-                            width="150"
-                        >
-                    </div>
-
-                    <span class="case-name">
-                        ${algorithm.name}
-                    </span>
-
-                    <div class="case-alg">
-
-                        <div class="algorithm-notation">
-                            ${algorithm.notation}
-                        </div>
-
-                        <div class="algorithm-content">
-
-                            <twisty-player
-                                alg="${algorithm.notation}"
-                                experimental-setup-alg="x2"
-                                experimental-setup-anchor="end"
-                                experimental-stickering-mask-orbits="EDGES:IIIIOOOOIIII,CORNERS:IIIIOOOO,CENTERS:IIIII-"
-                                experimental-stickering-mask-orbits="EDGES:DDDDOOOODDDD,CORNERS:DDDDOOOO,CENTERS:DDDDD-"
-                                hint-facelets="none"
-                                background="none">
-                            </twisty-player>
-
-                            <div class="practice-timer">
-
-                                <div class="timer-display">
-                                    00:00.000
-                                </div>
-
-                                <div class="timer-controls">
-
-                                    <button type="button" class="timer-start">
-                                        Start
-                                    </button>
-
-                                    <button type="button" class="timer-stop" disabled>
-                                        Stop
-                                    </button>
-
-                                    <button type="button" class="timer-save" disabled>
-                                        Save
-                                    </button>
-
-                                    <button type="button" class="timer-discard" disabled>
-                                        Discard
-                                    </button>
-
-                                </div>
-
-                                <div class="timer-records">
-
-                                    <div class="personal-best">
-                                        Personal Best: --
-                                    </div>
-
-                                    <div class="attempt-history">
-                                        No saved attempts yet.
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <div class="case-status">
-                        <button class="status ${savedStatus}">
-                            <span class="status-text">
-                                ${LABELS[savedStatus]}
-                            </span>
-                        </button>
-                    </div>
-                `;
-
-                algList.appendChild(row);
-
-                updateAttemptDisplay(row, algorithm.algorithm_id);
-
-            });
-
-            if (algorithms.length === 0) {
-                algList.textContent = 'No algorithms found.';
             }
 
-            applyFilter();
+            row.innerHTML = `
+                <div class="case-img">
+                    <img
+                        src="${visualCubeURL}"
+                        alt="${algorithm.name} case"
+                        width="150"
+                    >
+                </div>
+
+                <span class="case-name">
+                    ${algorithm.name}
+                </span>
+
+                <div class="case-alg">
+                    <div class="algorithm-notation">
+                        ${algorithm.notation}
+                    </div>
+
+                    <div class="algorithm-content">
+                        <twisty-player
+                            alg="${algorithm.notation}"
+                            experimental-setup-alg="x2"
+                            experimental-setup-anchor="end"
+                            experimental-stickering-mask-orbits="EDGES:DDDDOOOODDDD,CORNERS:DDDDOOOO,CENTERS:DDDDD-"
+                            hint-facelets="none"
+                            background="none">
+                        </twisty-player>
+
+                        <div class="practice-timer">
+                            <div class="timer-display">00:00.000</div>
+                            <div class="timer-controls">
+                                <button type="button" class="timer-start">Start</button>
+                                <button type="button" class="timer-stop" disabled>Stop</button>
+                                <button type="button" class="timer-save" disabled>Save</button>
+                                <button type="button" class="timer-discard" disabled>Discard</button>
+                            </div>
+                            <div class="timer-records">
+                                <div class="personal-best">Personal Best: --</div>
+                                <div class="attempt-history">No saved attempts yet.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-status">
+                    <button class="status ${savedStatus}">
+                        <span class="status-text">${LABELS[savedStatus]}</span>
+                    </button>
+                </div>
+            `;
+
+            algList.appendChild(row);
+            updateAttemptDisplay(row, algorithm.algorithm_id);
+        });
+
+        if (filteredAlgorithms.length === 0) {
+            algList.textContent = `No ${activeCategory} algorithms found.`;
+        }
+
+        applyFilter();
+    }
+
+    // Retrieve algorithms and optional user progress once on page load
+    async function loadAlgorithms() {
+        try {
+            const algorithmResponse = await fetch('/algorithms');
+
+            if (!algorithmResponse.ok) {
+                throw new Error('Failed to retrieve algorithms.');
+            }
+
+            allAlgorithms = await algorithmResponse.json();
+            progressMap = await loadProgress();
+
+            const attemptsMap = await loadAttempts();
+            Object.entries(attemptsMap).forEach(([id, attempts]) => {
+                savedAttempts.set(id, attempts);
+            });
+            
+            //the bulk of this function was moved into renderAlgorithms, to handle swapping between OLL and PLL categories
+            renderAlgorithms();
 
         } catch (error) {
-
             console.error('Error loading algorithms:', error);
             algList.textContent = error.message;
-
         }
     }
 
@@ -529,6 +502,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             button.className = `status ${nextStatus}`;
 
+            progressMap[algorithmId] = nextStatus;
+
             button.querySelector('.status-text').textContent =
                 LABELS[nextStatus];
 
@@ -560,6 +535,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             row.dataset.status = nextStatus;
+
+            progressMap[algorithmId] = nextStatus;
 
             button.className = `status ${nextStatus}`;
 
