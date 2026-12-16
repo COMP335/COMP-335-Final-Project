@@ -193,12 +193,21 @@ document.addEventListener('DOMContentLoaded', async () => {
             const isPLL = activeCategory === 'PLL';
             // swap the API link based on whether or not the PLL category is selected, with OLL, we could grey out all non-yellow colors, for PLL, the other colors matter
             const visualCubeScheme = isPLL ? 'yrbwog' : 'yddddd';
+            
+            const { forward, inverse } = getRotationAdjustments(algorithm.notation);
+
+            const visualCubeCase = inverse
+                ? `${algorithm.notation} ${inverse}`
+                : algorithm.notation;
+
             const visualCubeURL =
-                `https://visualcube.api.cubing.net/visualcube.php?fmt=svg&bg=t&cc=black&size=250&pzl=3&view=plan&sch=${visualCubeScheme}&case=${encodeURIComponent(algorithm.notation)}`;
+                `https://visualcube.api.cubing.net/visualcube.php?fmt=svg&bg=t&cc=black&size=250&pzl=3&view=plan&sch=${visualCubeScheme}&case=${encodeURIComponent(visualCubeCase)}`;
+
+            const setupAlg = forward ? `x2 ${forward}` : 'x2';
 
             const twistyStickering = isPLL
-                ? 'experimental-stickering="PLL"'
-                : 'experimental-stickering-mask-orbits="EDGES:DDDDOOOODDDD,CORNERS:DDDDOOOO,CENTERS:DDDDD-"';
+            ? 'experimental-stickering-mask-orbits="EDGES:DDDD----DDDD,CORNERS:DDDD----,CENTERS:DDDDD-"'
+            : 'experimental-stickering-mask-orbits="EDGES:DDDDOOOODDDD,CORNERS:DDDDOOOO,CENTERS:DDDDD-"';
 
             // Initialize timer for this algorithm if not already tracked
             if (!timerStates.has(String(algorithm.algorithm_id))) {
@@ -231,7 +240,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <div class="algorithm-content">
                         <twisty-player
                             alg="${algorithm.notation}"
-                            experimental-setup-alg="x2"
+                            experimental-setup-alg="${setupAlg}"
                             experimental-setup-anchor="end"
                             ${twistyStickering}
                             hint-facelets="none"
@@ -601,5 +610,37 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Initial database load
     await loadAlgorithms();
+
+    // Track any move that shifts the cube's center (x,y,M,r,l,E,S or any "wide" move), this is so we can correct the API display when an algorithm move's the center
+    function getCenterRotation(move) {
+        const clean = move.replace(/[()]/g, '');
+        const match = clean.match(/^([xyzrludfbMES]|[RLUDFB]w)(['2]?)$/);
+        if (!match) return null;
+
+        const [, base, suffix] = match;
+        const sameAxis = { x: 'x', r: 'x', Rw: 'x', y: 'y', u: 'y', Uw: 'y', z: 'z', f: 'z', Fw: 'z', S: 'z' };
+        const oppAxis  = { l: 'x', Lw: 'x', M: 'x', d: 'y', Dw: 'y', E: 'y', b: 'z', Bw: 'z' };
+
+        if (sameAxis[base]) return sameAxis[base] + suffix;
+        if (oppAxis[base]) {
+            const invSuffix = suffix === "'" ? '' : suffix === '' ? "'" : '2';
+            return oppAxis[base] + invSuffix;
+        }
+        return null;
+    }
+
+    function invertRotation(move) {
+        if (move.endsWith("'")) return move.slice(0, -1);
+        if (move.endsWith('2')) return move;
+        return move + "'";
+    }
+
+    function getRotationAdjustments(notation) {
+        const rotations = notation.trim().split(/\s+/).map(getCenterRotation).filter(Boolean);
+        return {
+            forward: rotations.join(' '),
+            inverse: [...rotations].reverse().map(invertRotation).join(' ')
+        };
+    }
 
 });
