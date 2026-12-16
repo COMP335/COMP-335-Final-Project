@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const algList = document.getElementById('algList');
     const filterButtons = document.querySelectorAll('.filter-btn');
+    const categoryLinks = document.querySelectorAll('.nav a[href="#oll"], .nav a[href="#pll"]');
 
     let isLoggedIn = false;
 
@@ -189,8 +190,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             row.dataset.status = savedStatus;
             row.dataset.algorithmId = algorithm.algorithm_id;
 
+            const isPLL = activeCategory === 'PLL';
+            // swap the API link based on whether or not the PLL category is selected, with OLL, we could grey out all non-yellow colors, for PLL, the other colors matter
+            const visualCubeScheme = isPLL ? 'yrbwog' : 'yddddd';
             const visualCubeURL =
-                `https://visualcube.api.cubing.net/visualcube.php?fmt=svg&bg=t&cc=black&size=250&pzl=3&view=plan&sch=yddddd&case=${encodeURIComponent(algorithm.notation)}`;
+                `https://visualcube.api.cubing.net/visualcube.php?fmt=svg&bg=t&cc=black&size=250&pzl=3&view=plan&sch=${visualCubeScheme}&case=${encodeURIComponent(algorithm.notation)}`;
+
+            const twistyStickering = isPLL
+                ? 'experimental-stickering="PLL"'
+                : 'experimental-stickering-mask-orbits="EDGES:DDDDOOOODDDD,CORNERS:DDDDOOOO,CENTERS:DDDDD-"';
 
             // Initialize timer for this algorithm if not already tracked
             if (!timerStates.has(String(algorithm.algorithm_id))) {
@@ -225,7 +233,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             alg="${algorithm.notation}"
                             experimental-setup-alg="x2"
                             experimental-setup-anchor="end"
-                            experimental-stickering-mask-orbits="EDGES:DDDDOOOODDDD,CORNERS:DDDDOOOO,CENTERS:DDDDD-"
+                            ${twistyStickering}
                             hint-facelets="none"
                             background="none">
                         </twisty-player>
@@ -571,6 +579,22 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             applyFilter();
 
+        });
+    });
+
+    // category header buttons
+    categoryLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            const selectedCategory = link.getAttribute('href').replace('#', '').toUpperCase();
+            if (selectedCategory === activeCategory) return;
+
+            categoryLinks.forEach(a => a.classList.remove('active'));
+            link.classList.add('active');
+
+            activeCategory = selectedCategory;
+            renderAlgorithms();
         });
     });
 
