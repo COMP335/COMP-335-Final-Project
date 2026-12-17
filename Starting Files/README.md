@@ -2,6 +2,7 @@
 - **Visual Cube** https://visualcube.api.cubing.net/ an API for generating 2D images of a cube
 - **Twisty Player** https://js.cubing.net/cubing/ an API for generating interactive 3D animations of an algorithm
 - **Noise Algorithm** A perlin and simplex 2D noise pattern created by Stefan Gustavson, Peter Eastman, and Joseph Gentle. Used for the background.
+- **Login and Signup** borrowed from COMP335 Assignment 4 code by Seikyung Jung.
 
 # files added 11/29/2026 6:20PM
 
