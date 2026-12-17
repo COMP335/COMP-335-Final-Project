@@ -1,3 +1,8 @@
+# Resources/API used
+- **Visual Cube** https://visualcube.api.cubing.net/ an API for generating 2D images of a cube
+- **Twisty Player** https://js.cubing.net/cubing/ an API for generating interactive 3D animations of an algorithm
+- **Noise Algorithm** A perlin and simplex 2D noise pattern created by Stefan Gustavson, Peter Eastman, and Joseph Gentle. Used for the background.
+
 # files added 11/29/2026 6:20PM
 
 ### scrambled.html
@@ -35,9 +40,6 @@
 ### modified app and users.js
 - modified app and users.js to support the new features
 
-### Next Step
-- add more algorithms to the db locally then push it to cloud so all users can see it
-- clean up the page and merge temp test page to the main scrambled.html page
 
 
 
